@@ -22,12 +22,9 @@ Commands (from the repo root):
 - Other ideas: use the lockscreen to show dashboard snapshots.
 - KISS/YAGNI: keep image transfer as simple as possible (plain HTTP image fetch), with no diffing or extra protocols until a real need shows up.
 
-## Architecture principle: two independent products
+## Architecture principle: modules, one repo each
 
-*Control* (HA integration + Kindle agent that exposes hardware as entities) and *Dashboard* (HA integration/add-on + Kindle app that shows a real HA dashboard) are separate integrations and separate apps/scripts on the device. They live in one repo for now, separated by folders, and will one day be two repos. So:
-- Layout: `control/` and `dashboard/`, each with its own `contract/`, HA side and device side (`kindle-ey21/`). Nothing is imported across the two folders, and they share no wire protocol, token or code.
-- Shared hardware facts (`devices/<id>/`, `docs/probing-devices.md`) are reference docs only. If both products need the same lipc call, each owns its own copy.
-- Each must work with the other absent. Splitting the repo = moving one folder (plus its docs).
+Vision and rationale: `docs/vision.md` (the decision). Modules: *contract* (config file schema, capability catalog, wire protocols), *control server* (HA integration), *dashboard server* (HA add-on), *clients* (one repo per platform family, device variants inside). Modules depend only on the contract, never on each other; Control and Dashboard each work without the other. The monorepo is being split into `panel-contract`, `panel-control-ha`, `panel-client-kindle` and (later) `panel-dashboard-ha`; this repo becomes the docs-only umbrella. Until the split is done, the folders `control/` and `dashboard/` below are the interim layout.
 
 ## Architecture principle (per product): device-agnostic and modular
 

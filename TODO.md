@@ -62,3 +62,4 @@ Notes:
 - Own HA integration plus own Kindle agent (see `docs/superpowers/specs/2026-11-08-device-controls-design.md`). Later work: `docs/future/`. Does not use Mesquite, Utild or the dashboard.
 - Anything the dashboard needs from the hardware (e.g. backlight) is done by the dashboard app itself, not via the control app.
 - Check per-device capability detection (warmth, battery paths differ between models).
+- Later: a screenshot tool for the devices (e.g. grab the Kindle framebuffer over SSH) so the on-device UIs (the Panel Control booklet first) can be tested automatically (auto-UI testing) instead of checking the layout by hand on the real device.
