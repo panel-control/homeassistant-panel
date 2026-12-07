@@ -40,6 +40,7 @@ Needs: HA 2026.10+ (tested on 2026.10.4), a jailbroken Kindle PW1 (EY21) with KU
 - KUAL -> Panel Control -> Start. Status shows `running` and, in HA, device "Kindle" with its entities appears within a minute. "Status on screen: ON" shows state and log at the bottom of the screen.
 - Diagnostics are off by default: enable the ones you want in HA (entity -> Settings -> Enabled); the Kindle starts reporting them by itself.
 - After a Kindle reboot start it again from KUAL (no autostart yet).
+- Optional on-device config UI (booklet): see `control/devices/kindle-ey21/README.md`, section Panel Control booklet.
 
 ## Development
 

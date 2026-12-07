@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-*Control* is implemented and reviewed, but not yet verified on the real device: the contract (`control/contract/`), the HA integration (`control/custom_components/panel_control/`) and the Kindle agent (`control/devices/kindle-ey21/`). The on-device verification and first deployment are the open step (plan `docs/superpowers/plans/2026-11-15-control-3-kindle-agent.md`, Task 5). *Dashboard* has no code yet, only planning notes in `docs/future/dashboard.md` and `TODO.md`. It is a Home Assistant wall panel (first target: Kindle e-readers) inspired by 1RandomDev/kindle-smarthome-dashboard.
+*Control* is implemented and reviewed, but not yet verified on the real device: the contract (`control/contract/`), the HA integration (`control/custom_components/panel_control/`) and the Kindle agent (`control/devices/kindle-ey21/`). The Kindle config booklet (`control/devices/kindle-ey21/booklet/`, Java, installed via MRPI) exists too; on-device verification of the real UI is pending (hand checklist in the Kindle README). The on-device verification and first deployment are the open step (plan `docs/superpowers/plans/2026-11-15-control-3-kindle-agent.md`, Task 5). *Dashboard* has no code yet, only planning notes in `docs/future/dashboard.md` and `TODO.md`. It is a Home Assistant wall panel (first target: Kindle e-readers) inspired by 1RandomDev/kindle-smarthome-dashboard.
 
 Where things are:
 - `docs/superpowers/specs/` approved designs, `docs/superpowers/plans/` the implementation plans (contract, HA integration, Kindle agent), `docs/future/` everything not in scope yet (lock, deferred capabilities, Dashboard). `TODO.md` is the unsorted idea collection.
@@ -14,6 +14,7 @@ Commands (from the repo root):
 - HA integration and contract tests: `control/.venv/bin/python -m pytest control -q` (create the venv with `uv venv --python 3.14 control/.venv && uv pip install --python control/.venv/bin/python pytest-homeassistant-custom-component jsonschema`).
 - Kindle shell suites (run under bash on the dev machine, they cannot run on the Kindle: they need python3 and `pgrep -f`): `PATH=control/.venv/bin:$PATH sh control/devices/kindle-ey21/tests/run.sh`.
 - Build the installable output: `sh control/build.sh`. Interim dev HA: `sh control/dev-ha.sh start` and `control/.venv/bin/python control/dev_ha.py pair|states|call|enable` (see `control/README.md`).
+- Booklet: `sh control/devices/kindle-ey21/booklet/build.sh test` (self-checks), `sh .../booklet/build.sh` (needs `fetch-kdk.sh` and `fetch-keystore.sh` first), stage with `sh control/devices/kindle-ey21/deploy-booklet.sh <ssh-host>`, then `;log mrpi` on the Kindle.
 - Deploy to the Kindle: `sh control/devices/kindle-ey21/deploy.sh <ssh-host>` (never ships or overwrites the device `config`).
 
 `TODO.md` is still the source of direction for the Dashboard product. Its main points:
