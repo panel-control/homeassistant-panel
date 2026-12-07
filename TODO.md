@@ -2,11 +2,11 @@
 
 Unsorted ideas, not a committed plan.
 
-> **Two independent products.** *Control* (`control/`: expose the device hardware to HA as entities) and *Dashboard* (`dashboard/`: show a real HA dashboard on the device) are separate HA integrations and separate apps/scripts on the device. Neither depends on the other, they share no code, no wire protocol and no auth. They live in one repo for now but must be splittable into two repos by moving a folder. Shared hardware facts (`devices/`, `docs/probing-devices.md`) are reference only, never imported.
+> **Modules.** See `docs/vision.md`: contract, control server, dashboard server and clients are separate repos in the panel-control org; Control and Dashboard are independent and meet only through the contract.
 
 > **Reminder: KISS, YAGNI.** Keep the actual image transfer as simple as possible (e.g. plain HTTP fetch of an image), so it is robust _because_ of its simplicity. No clever protocols, diffing or extra moving parts until a real need shows up.
 
-## Dashboard (`dashboard/`)
+## Dashboard (`ha-dashboard`, not started)
 
 ### 1. Show a real Home Assistant dashboard on the Kindle
 
@@ -42,11 +42,11 @@ Requirements:
 - Makes the Kindle usable without the stay-awake mode, which drains the battery.
 - Open: setting the screensaver image is a device action, but must not require the control app. Keep it inside the dashboard app (own Kindle script), even if that duplicates a bit of lipc/sysfs code.
 
-## Control (`control/`)
+## Control (`ha-control`, `client-kindle`)
 
 ### 3. Kindle system controls and sensors in Home Assistant
 
-**Status: implemented** (contract, HA integration, Kindle agent; on-device verification pending), see `control/README.md`. The list below is the original idea collection.
+**Status: implemented** (contract, HA integration, Kindle agent; on-device verification pending), see the READMEs of those repos. The list below is the original idea collection.
 
 Control (as HA entities):
 - Brightness, and warmth (only on devices that support it).

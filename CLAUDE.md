@@ -4,29 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-*Control* is implemented and reviewed, but not yet verified on the real device: the contract (`control/contract/`), the HA integration (`control/custom_components/panel_control/`) and the Kindle agent (`control/devices/kindle-ey21/`). The Kindle config booklet (`control/devices/kindle-ey21/booklet/`, Java, installed via MRPI) exists too; on-device verification of the real UI is pending (hand checklist in the Kindle README). The on-device verification and first deployment are the open step (plan `docs/superpowers/plans/2026-11-15-control-3-kindle-agent.md`, Task 5). *Dashboard* has no code yet, only planning notes in `docs/future/dashboard.md` and `TODO.md`. It is a Home Assistant wall panel (first target: Kindle e-readers) inspired by 1RandomDev/kindle-smarthome-dashboard.
+This repo is the docs-only umbrella of the panel-control ecosystem (org https://github.com/panel-control). The code was split out of this repo's former `control/` folder, with history, into:
+- `contract` (config file schema, capability catalog, wire protocol, fixtures; tagged releases),
+- `ha-control` (HA integration `panel_control`, HACS),
+- `client-kindle` (Kindle EY21 agent and config booklet, hardware facts, probing docs).
+Local clones live next to each other (`~/Userdata/Git/panel-control/<repo>`). `dashboard` (HA add-on + client) has no code yet, only `docs/future/dashboard.md` and `TODO.md`. Control is implemented and reviewed but not verified on the real device. Specs and plans in `docs/superpowers/` are historical: their paths refer to the old monorepo layout.
 
-Where things are:
-- `docs/superpowers/specs/` approved designs, `docs/superpowers/plans/` the implementation plans (contract, HA integration, Kindle agent), `docs/future/` everything not in scope yet (lock, deferred capabilities, Dashboard). `TODO.md` is the unsorted idea collection.
-- `devices/kindle-ey21/` hardware facts and probe outputs (reference only, never imported), `docs/probing-devices.md` how to probe a device safely.
-
-Commands (from the repo root):
-- HA integration and contract tests: `control/.venv/bin/python -m pytest control -q` (create the venv with `uv venv --python 3.14 control/.venv && uv pip install --python control/.venv/bin/python pytest-homeassistant-custom-component jsonschema`).
-- Kindle shell suites (run under bash on the dev machine, they cannot run on the Kindle: they need python3 and `pgrep -f`): `PATH=control/.venv/bin:$PATH sh control/devices/kindle-ey21/tests/run.sh`.
-- Build the installable output: `sh control/build.sh`. Interim dev HA: `sh control/dev-ha.sh start` and `control/.venv/bin/python control/dev_ha.py pair|states|call|enable` (see `control/README.md`).
-- Booklet: `sh control/devices/kindle-ey21/booklet/build.sh test` (self-checks), `sh .../booklet/build.sh` (needs `fetch-kdk.sh` and `fetch-keystore.sh` first), stage with `sh control/devices/kindle-ey21/deploy-booklet.sh <ssh-host>`, then `;log mrpi` on the Kindle.
-- Deploy to the Kindle: `sh control/devices/kindle-ey21/deploy.sh <ssh-host>` (never ships or overwrites the device `config`).
-
-`TODO.md` is still the source of direction for the Dashboard product. Its main points:
-- Render the real HA dashboard server-side (headless browser, e.g. Playwright), convert the screenshot to an e-ink grayscale image and send it to the Kindle. The Kindle only shows the image, sends taps (replayed as clicks server-side) and a heartbeat, because its old WebKit can't run the HA frontend.
-- Other ideas: use the lockscreen to show dashboard snapshots.
-- KISS/YAGNI: keep image transfer as simple as possible (plain HTTP image fetch), with no diffing or extra protocols until a real need shows up.
+`TODO.md` is the source of direction for the Dashboard product (render the real HA dashboard server-side, send e-ink images, replay taps; KISS/YAGNI, plain HTTP image fetch).
 
 ## Architecture principle: modules, one repo each
 
-Vision and rationale: `docs/vision.md` (the decision). Modules: *contract* (config file schema, capability catalog, wire protocols), *control server* (HA integration), *dashboard server* (HA add-on), *clients* (one repo per platform family, device variants inside). Modules depend only on the contract, never on each other; Control and Dashboard each work without the other. The monorepo is being split into `panel-contract`, `panel-control-ha`, `panel-client-kindle` and (later) `panel-dashboard-ha`; this repo becomes the docs-only umbrella. Until the split is done, the folders `control/` and `dashboard/` below are the interim layout.
+Vision and rationale: `docs/vision.md`. Modules: *contract*, *control server* (`ha-control`), *dashboard server* (`ha-dashboard`, later), *clients* (`client-<platform>`, device variants as folders). Modules depend only on the contract (vendored per tagged release, never edited in the consumer), never on each other; Control and Dashboard each work without the other.
 
-## Architecture principle (per product): device-agnostic and modular
+## Architecture principle: device-agnostic and modular
 
 Devices must be exchangeable (Kindle first, later maybe Android or other e-readers). So:
 - Define the device-agnostic contract of each product first (entity/capability model, wire protocol between HA and a device agent). The HA integration and the main screen only know the contract, never a device.

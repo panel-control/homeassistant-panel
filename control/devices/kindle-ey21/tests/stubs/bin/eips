@@ -1,2 +1,0 @@
-#!/bin/sh
-echo "eips $*" >> "$STUB_LOG"
