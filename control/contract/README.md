@@ -1,6 +1,6 @@
 # Control contract v1
 
-Normative spec for the device-control wire protocol between a host and a device agent. Machine-readable parts: `catalog.json` (capabilities), `schema/<message>.schema.json`, `fixtures/valid|invalid/` (golden examples), `fixtures/passphrase-normalization.json`. Version history: `CHANGELOG.md`.
+Normative spec for the device-control wire protocol between a host and a device agent. Machine-readable parts: `catalog.json` (capabilities), `schema/<message>.schema.json`, `fixtures/valid|invalid/` (golden examples), `fixtures/passphrase-normalization.json`. Device config file format: `config-file.md` (fixtures `config-fixtures/`). Version history: `CHANGELOG.md`.
 
 ## Endpoints and auth
 
